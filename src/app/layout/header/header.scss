@@ -1,0 +1,256 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--header-h);
+  transition: var(--transition);
+  background: transparent;
+
+  &.scrolled,
+  &.menu-open {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 2px 20px rgba(61, 46, 36, 0.1);
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 1rem;
+    max-width: 1400px;
+  }
+
+  // ─── Brand ───────────────────────────────────────────────
+  &__brand {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0.15rem 0;
+    transition: var(--transition);
+
+    &:hover .header__brand-text {
+      color: var(--gold);
+    }
+  }
+
+  &__brand-text {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    color: var(--gold-dark);
+    text-shadow:
+      0 1px 0 var(--gold-light),
+      0 2px 6px rgba(92, 64, 51, 0.18);
+    letter-spacing: 0.02em;
+    position: relative;
+    padding-bottom: 0.2rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 8%;
+      left: 8%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold) 20%,
+        var(--gold-light) 50%,
+        var(--gold) 80%,
+        transparent
+      );
+      opacity: 0.65;
+    }
+  }
+
+  // ─── Nav ─────────────────────────────────────────────────
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0;
+    flex: 1;
+  }
+
+  &__link {
+    position: relative;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--bronze);
+    border-radius: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+
+    // Animated underline on hover
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      right: 50%;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold);
+      transition: left 0.25s ease, right 0.25s ease;
+    }
+
+    &:hover {
+      color: var(--gold-dark);
+      background: rgba(212, 175, 55, 0.08);
+
+      &::after {
+        left: 12%;
+        right: 12%;
+      }
+    }
+
+    &.active {
+      color: var(--gold-dark);
+
+      &::after {
+        left: 12%;
+        right: 12%;
+        opacity: 1;
+      }
+    }
+  }
+
+  // ─── Actions ─────────────────────────────────────────────
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    background: var(--gold-gradient);
+    color: var(--bronze-dark);
+    font-weight: 800;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+    transition: var(--transition);
+    letter-spacing: 0.01em;
+    cursor: default;
+    user-select: text;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.45);
+    }
+  }
+
+  // ─── Burger ──────────────────────────────────────────────
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+    border-radius: 8px;
+    transition: background var(--transition);
+
+    &:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--bronze);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+  }
+
+  &.menu-open &__burger span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  &.menu-open &__burger span:nth-child(2) { opacity: 0; width: 0; }
+  &.menu-open &__burger span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+}
+
+// ─── Breakpoints ─────────────────────────────────────────────
+
+@media (max-width: 1280px) {
+  .header__link {
+    font-size: 0.8rem;
+    padding: 0.38rem 0.5rem;
+  }
+
+  .header__brand-text {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header__nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: white;
+    padding: 0.75rem 0;
+    box-shadow: 0 8px 32px rgba(61, 46, 36, 0.12);
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease;
+    flex: unset;
+    border-top: 1px solid var(--cream-dark);
+
+    &.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+  }
+
+  .header__link {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    text-align: right;
+    font-size: 1rem;
+    border-radius: 0;
+    border-bottom: 1px solid var(--cream-dark);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .header__burger { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .header__phone {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.8rem;
+  }
+
+  .header__brand-text {
+    font-size: 1.3rem;
+  }
+}

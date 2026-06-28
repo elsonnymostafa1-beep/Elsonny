@@ -1,0 +1,10 @@
+<section style="min-height: 70vh; padding: 4rem 1.5rem;">
+  <div style="max-width: 760px; margin: 0 auto; background: #fffdf7; border: 1px solid #eadcc2; border-radius: 24px; padding: 2rem; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);">
+    <h1 style="margin-bottom: 1rem;">لوحة الإدارة</h1>
+    <p style="line-height: 1.8; color: #5c4630;">هذه الصفحة جاهزة للحماية بالـ AuthGuard و RoleGuard، ويمكن ربطها لاحقًا بواجهة إدارة حقيقية.</p>
+    <div style="margin-top: 1.5rem;">
+      <strong>المستخدم الحالي:</strong> {{ auth.user()?.email ?? 'زائر' }}
+    </div>
+    <button type="button" (click)="auth.logout()" style="margin-top: 1.5rem; padding: 0.8rem 1.2rem; border: 0; border-radius: 999px; background: #7b4f2d; color: white; cursor: pointer;">تسجيل الخروج</button>
+  </div>
+</section>

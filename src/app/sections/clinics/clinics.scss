@@ -1,0 +1,121 @@
+.clinics {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  &__card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      margin: 1rem 0 0.5rem;
+    }
+  }
+
+  &__icon { font-size: 2rem; }
+
+  &__address {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__hours {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  &__phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+
+    a {
+      color: var(--bronze);
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        color: var(--bronze-dark);
+        text-decoration: underline;
+      }
+    }
+
+    svg {
+      color: var(--gold-dark);
+      flex-shrink: 0;
+    }
+  }
+
+  &__phone-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  &__whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+
+    a {
+      color: #25d366;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    svg {
+      color: #25d366;
+      flex-shrink: 0;
+    }
+  }
+
+  &__map-link {
+    display: inline-block;
+    color: var(--gold-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gold-light);
+    border-radius: 50px;
+    transition: var(--transition);
+
+    &:hover {
+      background: var(--gold);
+      color: white;
+      border-color: var(--gold);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .clinics__grid { grid-template-columns: 1fr; }
+}

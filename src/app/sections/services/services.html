@@ -1,0 +1,116 @@
+<section id="services" class="section services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__header">
+      <span class="services__tag">خدمات العيادة</span>
+      <h2 id="services-title" class="services__title">خدمات {{ site.clinic }}</h2>
+      <p class="services__desc">
+        من الكشف الأول للمتابعة اليومية — كل ما تحتاجه لرحلة تحول آمنة ونتائج حقيقية
+      </p>
+    </div>
+
+    <div class="services__grid">
+      @for (s of services; track s.title; let i = $index) {
+        <article class="services__card" [class.services__card--featured]="!!s.badge">
+
+          @if (s.badge) {
+            <span class="services__badge">{{ s.badge }}</span>
+          }
+
+          <div class="services__icon" aria-hidden="true">
+            @switch (s.icon) {
+              @case ('checkup') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 3a3 3 0 110 6 3 3 0 010-6zm5 12H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V18z"/>
+                </svg>
+              }
+              @case ('followup') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0020 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 004 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+                </svg>
+              }
+              @case ('program') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                </svg>
+              }
+              @case ('injection') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M8.7 11.7L6.3 9.3l1.4-1.4 2.4 2.4L16.6 3.7l1.4 1.4-9.3 6.6zM20 6.4L12 20 7 15l-5 5 1.4 1.4L7 17.8l5 5L21.4 7.8 20 6.4z"/>
+                </svg>
+              }
+              @case ('sculpt') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                </svg>
+              }
+              @case ('diet') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-4.5-6.72-5-8.03-5-1.28 0-8 .5-8 5v.35h16.03v-.35z"/>
+                </svg>
+              }
+              @case ('analysis') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                </svg>
+              }
+              @case ('online') {
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/>
+                </svg>
+              }
+            }
+          </div>
+
+          <h3 class="services__card-title">{{ s.title }}</h3>
+          <p class="services__card-desc">{{ s.desc }}</p>
+
+          <ul class="services__features" aria-label="مميزات {{ s.title }}">
+            @for (f of s.features; track f) {
+              <li>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+                {{ f }}
+              </li>
+            }
+          </ul>
+
+          <div class="services__price-row">
+            @if (s.prices && s.prices.length) {
+              <div class="services__price-list">
+                @for (p of s.prices; track p.label) {
+                  <div class="services__price-item">
+                    <span>{{ p.label }}</span>
+                    <span class="services__price-current" aria-label="{{ p.label }} السعر">{{ p.amount | number }} ج</span>
+                  </div>
+                }
+              </div>
+            } @else if (s.price) {
+              <div class="services__price">
+                @if (s.originalPrice) {
+                  <span class="services__price-original" aria-label="السعر الأصلي">{{ s.originalPrice | number }} ج</span>
+                }
+                <span class="services__price-current" aria-label="السعر الحالي">{{ s.price | number }} ج</span>
+              </div>
+            } @else {
+              <span class="services__price-on-request">السعر يُحدَّد بعد الكشف</span>
+            }
+          </div>
+
+          <a
+            [href]="whatsappUrl(s.whatsappMsg)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="services__cta"
+            [attr.aria-label]="'احجز ' + s.title + ' عبر واتساب'"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            احجز الآن
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

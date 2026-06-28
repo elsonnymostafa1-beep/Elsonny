@@ -1,0 +1,99 @@
+<app-header />
+
+<main id="main-content" class="article-page">
+
+  @if (article) {
+    <!-- Hero Banner -->
+    <div class="article-hero" [style.background-image]="'url(' + article.image + ')'">
+      <div class="article-hero__overlay">
+        <div class="container">
+          <a routerLink="/" class="article-hero__back">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </svg>
+            <span>العودة للمقالات</span>
+          </a>
+          <span class="article-hero__category">{{ article.category }}</span>
+          <h1 class="article-hero__title">{{ article.title }}</h1>
+          <div class="article-hero__meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+                <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14v11z"/>
+              </svg>
+              {{ article.date }}
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+                <path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+              </svg>
+              {{ article.readTime }} قراءة
+            </span>
+            <span>{{ site.doctor }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Article Body -->
+    <div class="container article-layout">
+      <!-- Main Content -->
+      <article class="article-content" [innerHTML]="safeContent"></article>
+
+      <!-- Sidebar -->
+      <aside class="article-sidebar">
+        <!-- CTA Card -->
+        <div class="sidebar-cta">
+          <h3>احجز استشارة مع {{ site.doctor }}</h3>
+          <p>تواصل معنا للحصول على خطة علاجية مخصصة لحالتك</p>
+          <a
+            [href]="'https://wa.me/' + site.whatsapp + '?text=' + encode('أريد حجز استشارة بخصوص: ' + article.title)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary sidebar-cta__btn"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.507 5.82L.057 23.886a.5.5 0 00.611.61l6.127-1.453A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 01-5.07-1.39l-.36-.214-3.735.885.9-3.65-.235-.374A9.95 9.95 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+            </svg>
+            احجز عبر واتساب
+          </a>
+          <a [href]="'tel:' + site.phone" class="btn btn--secondary sidebar-cta__btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            {{ site.phone }}
+          </a>
+        </div>
+
+        <!-- Related Articles -->
+        @if (related.length > 0) {
+          <div class="sidebar-related">
+            <h3>مقالات ذات صلة</h3>
+            @for (r of related; track r.slug) {
+              <a [routerLink]="['/articles', r.slug]" class="related-card">
+                <img [src]="r.image" [alt]="r.title" class="related-card__img" loading="lazy" />
+                <div class="related-card__info">
+                  <span class="related-card__cat">{{ r.category }}</span>
+                  <p>{{ r.title }}</p>
+                </div>
+              </a>
+            }
+          </div>
+        }
+      </aside>
+    </div>
+
+  } @else {
+    <!-- Not Found -->
+    <div class="article-not-found container">
+      <h2>المقال غير موجود</h2>
+      <p>عذراً، لم نتمكن من العثور على هذا المقال.</p>
+      <a routerLink="/" class="btn btn--primary">العودة للرئيسية</a>
+    </div>
+  }
+
+</main>
+
+<app-footer />
+<app-booking-tab />
+<app-whatsapp-float />

@@ -1,0 +1,25 @@
+<section id="products" class="section section--alt featured-products">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">المنتجات المميزة</span>
+      <h2 class="section-title">متجر {{ site.clinic }}</h2>
+      <p class="section-desc">
+        أدوية، مكملات، ومنتجات مختارة بعناية — قريباً مع الدفع الإلكتروني
+      </p>
+    </div>
+
+    <div class="featured-products__grid">
+      @for (cat of categories; track cat.name; let i = $index) {
+        <div class="featured-products__card reveal" [style.transition-delay]="i * 0.08 + 's'">
+          <span class="featured-products__icon" aria-hidden="true">{{ cat.icon }}</span>
+          <h3>{{ cat.name }}</h3>
+          <span class="featured-products__badge">قريباً</span>
+        </div>
+      }
+    </div>
+
+    <p class="featured-products__note reveal">
+      المرحلة الثانية — متجر + Paymob
+    </p>
+  </div>
+</section>

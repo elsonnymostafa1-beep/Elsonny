@@ -1,0 +1,23 @@
+<section id="testimonials" class="section section--alt testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">آراء العملاء</span>
+      <h2 class="section-title">ماذا يقول مرضانا؟</h2>
+      <p class="section-desc">تجارب حقيقية من رحلات التحول مع {{ site.doctor }}</p>
+    </div>
+
+    <div class="testimonials__grid">
+      @for (t of testimonials; track t.name; let i = $index) {
+        <blockquote class="testimonials__card reveal" [style.transition-delay]="i * 0.1 + 's'">
+          <div class="testimonials__stars" aria-label="تقييم {{ t.rating }} من 5">
+            @for (star of [1,2,3,4,5]; track star) {
+              <span aria-hidden="true">★</span>
+            }
+          </div>
+          <p class="testimonials__text">"{{ t.text }}"</p>
+          <footer class="testimonials__author">— {{ t.name }}</footer>
+        </blockquote>
+      }
+    </div>
+  </div>
+</section>

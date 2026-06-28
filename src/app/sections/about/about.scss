@@ -1,0 +1,229 @@
+/* ── Keyframes ── */
+@keyframes float-doctor {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.7;  transform: scale(1.08); }
+}
+
+@keyframes social-pop {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.8); }
+  100% { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes ring-pulse {
+  0%   { box-shadow: 0 0 0 0 currentColor; opacity: 0.7; }
+  70%  { box-shadow: 0 0 0 10px transparent; opacity: 0; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.about {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  &__image-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    overflow: hidden;   /* منع الـ glow والأنيميشن من التأثير على السكشن التاني */
+    padding-bottom: 0.5rem;
+    border-radius: var(--radius);
+  }
+
+  /* ── Image wrapper with floating animation ── */
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius);
+    animation: float-doctor 5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  &__photo {
+    width: 100%;
+    max-height: 620px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Animated glow under the image */
+  &__image-glow {
+    position: absolute;
+    inset: 40% 5% 0 5%;   /* لا قيم سالبة — محصور داخل الـ wrapper */
+    border-radius: 50%;
+    background: radial-gradient(ellipse, var(--gold) 0%, transparent 70%);
+    filter: blur(28px);
+    z-index: 0;
+    animation: glow-pulse 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* ── Social block ── */
+  &__social {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
+
+  &__social-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin: 0 0 0.85rem;
+  }
+
+  &__social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── Social buttons ── */
+  &__social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.25s ease;
+    position: relative;
+
+    /* Staggered pop-in */
+    opacity: 0;
+    animation: social-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+
+    &:hover {
+      transform: translateY(-4px) scale(1.12);
+    }
+
+    /* Ripple ring on hover */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      opacity: 0;
+    }
+    &:hover::after {
+      animation: ring-pulse 0.6s ease-out forwards;
+    }
+
+    /* Platform colours */
+    &--facebook {
+      background: linear-gradient(135deg, #1877f2, #0a5fd4);
+      box-shadow: 0 4px 14px rgba(24, 119, 242, 0.45);
+      &:hover { box-shadow: 0 6px 20px rgba(24, 119, 242, 0.65); }
+      &::after { color: #1877f2; }
+    }
+
+    &--instagram {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      box-shadow: 0 4px 14px rgba(220, 39, 67, 0.4);
+      &:hover { box-shadow: 0 6px 20px rgba(220, 39, 67, 0.6); }
+    }
+
+    &--tiktok {
+      background: linear-gradient(135deg, #010101, #2b2b2b);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      &:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55); }
+    }
+
+    &--whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c4b);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+      &:hover { box-shadow: 0 6px 20px rgba(37, 211, 102, 0.65); }
+      /* WhatsApp gets a subtle pulse to draw attention */
+      animation: social-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards,
+                 ring-pulse 2.5s ease-out 2s infinite;
+      &::after { color: #25d366; }
+    }
+  }
+
+  /* ── Content ── */
+  &__logo {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1.5rem;
+    width: 150px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    border: 3px solid var(--cream-dark);
+    background: var(--cream);
+  }
+
+  &__content {
+    h3 {
+      font-size: 1.5rem;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: var(--text-light);
+      margin-bottom: 1rem;
+
+      strong { color: var(--gold-dark); }
+    }
+  }
+
+  &__credentials {
+    margin: 1.5rem 0 2rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+      color: var(--text);
+
+      svg { flex-shrink: 0; margin-top: 3px; }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__image-col { max-width: 400px; margin: 0 auto; }
+  .about__logo { left: auto; right: -1rem; }
+
+  .about__social {
+    padding: 0.9rem 1rem;
+  }
+}
+

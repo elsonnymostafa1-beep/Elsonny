@@ -1,0 +1,37 @@
+<app-header />
+
+<main id="main-content">
+
+  <app-hero />              <!-- 1. Hero — أول ما يشوفه الزائر -->
+
+  <app-about />             <!-- 2. About — عن الدكتور -->
+
+  <app-features />          <!-- 3. Features — لماذا تختارنا -->
+
+  <app-stats />             <!-- 4. Stats — أرقام وإحصائيات -->
+
+  <app-services />          <!-- 5. Services — الخدمات الرئيسية -->
+
+  @defer (on viewport; prefetch on idle) {
+    <app-gallery />           <!-- 8. Gallery — قصص النجاح -->
+  } @placeholder {
+    <div style="min-height: 320px; border: 1px dashed #d8c7ac; border-radius: 16px; display: grid; place-items: center; color: #6b4f2f;">جارِ تحميل المعرض…</div>
+  }
+
+  <app-featured-products /> <!-- 9. Products — المنتجات المميزة -->
+
+  <app-clinics />           <!-- 10. Clinics — فروع العيادات -->
+
+  <app-articles />          <!-- 12. Articles — مقالات ونصائح -->
+
+  <app-faq />               <!-- 14. FAQ — الأسئلة الشائعة -->
+
+  <app-contact />           <!-- 15. Contact — تواصل معنا -->
+
+</main>
+
+<app-footer />
+
+<app-booking-tab />
+
+<app-whatsapp-float />

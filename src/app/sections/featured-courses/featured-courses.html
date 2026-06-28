@@ -1,0 +1,22 @@
+<section id="courses" class="section featured-courses">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">الكورسات المميزة</span>
+      <h2 class="section-title">تعلّم مع {{ site.doctor }}</h2>
+      <p class="section-desc">
+        كورسات في التغذية والتخسيس — فيديوهات، ملفات PDF، واختبارات
+      </p>
+    </div>
+
+    <div class="featured-courses__grid">
+      @for (t of types; track t.label; let i = $index) {
+        <article class="featured-courses__card reveal" [style.transition-delay]="i * 0.1 + 's'">
+          <span class="featured-courses__icon" aria-hidden="true">{{ t.icon }}</span>
+          <h3>{{ t.label }}</h3>
+          <p>{{ t.desc }}</p>
+          <span class="featured-courses__badge">المرحلة الثالثة — قريباً</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>

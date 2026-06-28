@@ -1,0 +1,507 @@
+/* ================================================================
+   Gallery Section — Premium 3-Card Carousel
+   ================================================================ */
+
+.gallery {
+  position: relative;
+  background: linear-gradient(160deg, #1a120b 0%, #2d1f14 45%, #1a120b 100%);
+  overflow: hidden;
+  padding: 6rem 0 5rem;
+
+  // ─── Section text overrides ───────────────────────────────
+  .section-label {
+    color: var(--gold-light);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .section-title { color: var(--white); }
+
+  .section-desc {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1.05rem;
+  }
+
+  // ─── Background orbs ─────────────────────────────────────
+  &__bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    opacity: 0.18;
+
+    &--1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+    }
+
+    &--2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #8b4513 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+    }
+  }
+
+  // ─── Carousel wrapper ─────────────────────────────────────
+  &__carousel {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+  }
+
+  // ─── Track (holds 3 cards) ────────────────────────────────
+  &__track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 2rem 0 1.5rem;
+    perspective: 1200px;
+  }
+
+  // ─── Card base ────────────────────────────────────────────
+  &__card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1),
+      box-shadow 0.5s ease,
+      opacity 0.4s ease,
+      filter 0.4s ease;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // ─── Active (center) card ─────────────────────────────────
+  &__card--active {
+    width: 520px;
+    height: 390px;
+    z-index: 10;
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(212, 175, 55, 0.25),
+      0 0 60px rgba(212, 175, 55, 0.12);
+    transform: scale(1);
+    animation: cardPop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+
+    &:hover {
+      transform: scale(1.02);
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 2px rgba(212, 175, 55, 0.5),
+        0 0 80px rgba(212, 175, 55, 0.18);
+    }
+  }
+
+  &__card-img-wrap {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+
+    .gallery__card--active:hover & {
+      transform: scale(1.04);
+    }
+  }
+
+  // ─── Side cards ──────────────────────────────────────────
+  &__card--side {
+    width: 230px;
+    height: 290px;
+    z-index: 5;
+    opacity: 0.6;
+    filter: brightness(0.6) blur(1px);
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1),
+      opacity 0.4s ease,
+      filter 0.4s ease;
+
+    &:hover {
+      opacity: 0.85;
+      filter: brightness(0.8) blur(0px);
+      transform: scale(1.04);
+    }
+
+    img {
+      object-position: center;
+    }
+  }
+
+  &__card--prev {
+    transform: perspective(800px) rotateY(8deg) translateX(20px);
+
+    &:hover {
+      transform: perspective(800px) rotateY(4deg) translateX(10px) scale(1.04);
+    }
+  }
+
+  &__card--next {
+    transform: perspective(800px) rotateY(-8deg) translateX(-20px);
+
+    &:hover {
+      transform: perspective(800px) rotateY(-4deg) translateX(-10px) scale(1.04);
+    }
+  }
+
+  // ─── Card overlay (side arrow hint) ──────────────────────
+  &__card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    border-radius: inherit;
+
+    .gallery__card--side:hover & {
+      opacity: 1;
+    }
+  }
+
+  // ─── Badge (zoom hint) ───────────────────────────────────
+  &__badge {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+
+    .gallery__card--active:hover & {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  // ─── Counter badge ───────────────────────────────────────
+  &__counter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    display: flex;
+    gap: 2px;
+  }
+
+  // ─── Arrow buttons ────────────────────────────────────────
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(212, 175, 55, 0.35);
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--bronze-dark);
+      transform: translateY(-50%) scale(1.12);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    &--prev { right: -1rem; }
+    &--next { left: -1rem; }
+  }
+
+  // ─── Progress bar ─────────────────────────────────────────
+  &__progress {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto 1.5rem;
+    max-width: 600px;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  // ─── Dots ────────────────────────────────────────────────
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    max-width: 400px;
+    margin: 0 auto 0.75rem;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+
+    &--active {
+      background: var(--gold);
+      width: 28px;
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+
+    &:hover:not(&--active) {
+      background: rgba(212, 175, 55, 0.5);
+      transform: scale(1.2);
+    }
+  }
+
+  // ─── Play/Pause ──────────────────────────────────────────
+  &__playpause {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--gold);
+      color: var(--bronze-dark);
+      border-color: var(--gold);
+    }
+  }
+}
+
+// ─── Card pop animation ───────────────────────────────────────
+@keyframes cardPop {
+  from {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================================================================
+   Lightbox
+   ================================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  cursor: zoom-out;
+  animation: lbFadeIn 0.25s ease;
+
+  img {
+    max-width: min(90vw, 900px);
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+    cursor: default;
+    animation: lbZoomIn 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+
+  &__close {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__prev,
+  &__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--bronze-dark);
+    }
+  }
+
+  &__prev { right: 1.25rem; }
+  &__next { left: 1.25rem; }
+
+  &__counter {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+}
+
+@keyframes lbFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes lbZoomIn {
+  from { transform: scale(0.88); }
+  to   { transform: scale(1); }
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+@media (max-width: 900px) {
+  .gallery {
+    &__card--active {
+      width: 380px;
+      height: 285px;
+    }
+
+    &__card--side {
+      width: 160px;
+      height: 210px;
+    }
+
+    &__track { gap: 0.75rem; }
+
+    &__arrow {
+      width: 42px;
+      height: 42px;
+
+      &--prev { right: -0.5rem; }
+      &--next { left: -0.5rem; }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    &__card--side { display: none; }
+
+    &__card--active {
+      width: min(90vw, 360px);
+      height: 270px;
+    }
+
+    &__track {
+      padding: 1rem 0 1.25rem;
+    }
+
+    &__arrow {
+      width: 40px;
+      height: 40px;
+      top: auto;
+      bottom: 5.5rem;
+
+      &--prev { right: 1rem; transform: none; }
+      &--next { left: 1rem; transform: none; }
+    }
+  }
+
+  .lightbox {
+    &__prev { right: 0.5rem; }
+    &__next { left: 0.5rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__card,
+  .gallery__card--active,
+  .gallery__card--side,
+  .gallery__progress-fill {
+    transition: none;
+    animation: none;
+  }
+}

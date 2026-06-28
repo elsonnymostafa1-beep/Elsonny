@@ -1,0 +1,44 @@
+<header class="header" [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+  <div class="container header__inner">
+
+    <!-- Brand -->
+    <a href="#home" class="header__brand" (click)="$event.preventDefault(); scrollToSection('home')" aria-label="{{ site.doctor }} - الرئيسية">
+      <span class="header__brand-text">{{ site.brand }}</span>
+    </a>
+
+    <!-- Nav -->
+    <nav class="header__nav" [class.open]="menuOpen()" aria-label="القائمة الرئيسية">
+      @for (link of navLinks; track link.fragment) {
+        <a
+          href="#"
+          class="header__link"
+          [class.active]="activeSection() === link.fragment"
+          (click)="$event.preventDefault(); scrollToSection(link.fragment)"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <!-- Actions -->
+    <div class="header__actions">
+      <a
+        [href]="'tel:' + site.whatsapp.replace('20', '0')"
+        class="header__phone"
+        dir="ltr"
+        aria-label="اتصل برقم التواصل"
+      >
+        {{ site.whatsapp.replace('20', '0') }}
+      </a>
+      <button
+        class="header__burger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="فتح/إغلاق القائمة"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</header>

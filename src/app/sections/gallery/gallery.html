@@ -1,0 +1,205 @@
+<section id="success-stories" class="section gallery" aria-labelledby="gallery-title">
+
+  <!-- ─── Background decorations ─── -->
+  <div class="gallery__bg-orb gallery__bg-orb--1" aria-hidden="true"></div>
+  <div class="gallery__bg-orb gallery__bg-orb--2" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <!-- ─── Header ─── -->
+    <div class="section-header reveal">
+      <span class="section-label">✨ أبطال الرحلة</span>
+      <h2 id="gallery-title" class="section-title">تحولات حقيقية — قبل وبعد</h2>
+      <p class="section-desc">
+        نتائج موثقة بالصور لمرضانا تحت إشراف {{ site.doctor }}
+      </p>
+    </div>
+
+    <!-- ─── Carousel ─── -->
+    <div
+      class="gallery__carousel"
+      (mouseenter)="pause()"
+      (mouseleave)="resume()"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+      role="region"
+      aria-label="معرض نتائج التحولات"
+    >
+
+      <!-- Cards Track -->
+      <div class="gallery__track">
+
+        <!-- Prev card (left/start) -->
+        <div
+          class="gallery__card gallery__card--side gallery__card--prev"
+          (click)="prev()"
+          role="button"
+          aria-label="الصورة السابقة"
+          tabindex="0"
+          (keydown.enter)="prev()"
+          (keydown.space)="prev()"
+        >
+          <img
+            [src]="prevImage().src"
+            [alt]="prevImage().alt"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="gallery__card-overlay">
+            <svg viewBox="0 0 24 24" fill="white" width="32" height="32" focusable="false">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Active card (center) -->
+        <div
+          class="gallery__card gallery__card--active"
+          (click)="openLightbox(currentImage().src)"
+          role="button"
+          [attr.aria-label]="'عرض الصورة ' + (current() + 1) + ' من ' + total() + ' بحجم كامل'"
+          tabindex="0"
+          (keydown.enter)="openLightbox(currentImage().src)"
+        >
+          <div class="gallery__card-img-wrap">
+            <img
+              [src]="currentImage().src"
+              [alt]="currentImage().alt"
+              decoding="async"
+              width="700"
+              height="520"
+            />
+          </div>
+
+          <!-- Badge -->
+          <div class="gallery__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+            عرض بالحجم الكامل
+          </div>
+
+          <!-- Counter -->
+          <div class="gallery__counter" aria-live="polite" dir="ltr">
+            <span>{{ current() + 1 }}</span>/<span>{{ total() }}</span>
+          </div>
+        </div>
+
+        <!-- Next card (right/end) -->
+        <div
+          class="gallery__card gallery__card--side gallery__card--next"
+          (click)="next()"
+          role="button"
+          aria-label="الصورة التالية"
+          tabindex="0"
+          (keydown.enter)="next()"
+          (keydown.space)="next()"
+        >
+          <img
+            [src]="nextImage().src"
+            [alt]="nextImage().alt"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="gallery__card-overlay">
+            <svg viewBox="0 0 24 24" fill="white" width="32" height="32" focusable="false">
+              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+      <!-- /Track -->
+
+      <!-- ─── Arrows ─── -->
+      <button class="gallery__arrow gallery__arrow--prev" (click)="prev()" aria-label="الصورة السابقة">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+          <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/>
+        </svg>
+      </button>
+      <button class="gallery__arrow gallery__arrow--next" (click)="next()" aria-label="الصورة التالية">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+          <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/>
+        </svg>
+      </button>
+
+      <!-- ─── Progress bar ─── -->
+      <div class="gallery__progress" role="progressbar" [attr.aria-valuenow]="current() + 1" [attr.aria-valuemax]="total()">
+        <div
+          class="gallery__progress-fill"
+          [class.gallery__progress-fill--animated]="isPlaying()"
+          [style.width.%]="((current() + 1) / total()) * 100"
+        ></div>
+      </div>
+
+      <!-- ─── Dots ─── -->
+      <div class="gallery__dots" role="tablist" aria-label="الانتقال بين الصور">
+        @for (img of images; track $index) {
+          <button
+            class="gallery__dot"
+            [class.gallery__dot--active]="$index === current()"
+            (click)="goTo($index)"
+            role="tab"
+            [attr.aria-selected]="$index === current()"
+            [attr.aria-label]="'الصورة ' + ($index + 1)"
+          ></button>
+        }
+      </div>
+
+      <!-- ─── Play/Pause ─── -->
+      <button
+        class="gallery__playpause"
+        (click)="togglePlay()"
+        [attr.aria-label]="isPlaying() ? 'إيقاف' : 'تشغيل تلقائي'"
+        [attr.aria-pressed]="isPlaying()"
+      >
+        @if (isPlaying()) {
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        }
+      </button>
+
+    </div>
+    <!-- /Carousel -->
+
+  </div>
+
+  <!-- ─── Lightbox ─── -->
+  @if (lightboxImage(); as src) {
+    <div
+      class="lightbox"
+      (click)="closeLightbox()"
+      role="dialog"
+      aria-modal="true"
+      aria-label="عرض الصورة بحجم كامل"
+    >
+      <button class="lightbox__close" (click)="closeLightbox()" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+      <button class="lightbox__prev" (click)="$event.stopPropagation(); prev()" aria-label="السابقة">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+          <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/>
+        </svg>
+      </button>
+      <img
+        [src]="src"
+        [alt]="currentImage().alt"
+        (click)="$event.stopPropagation()"
+      />
+      <button class="lightbox__next" (click)="$event.stopPropagation(); next()" aria-label="التالية">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+          <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/>
+        </svg>
+      </button>
+      <div class="lightbox__counter" dir="ltr">{{ current() + 1 }} / {{ total() }}</div>
+    </div>
+  }
+
+</section>

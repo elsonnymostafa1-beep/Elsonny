@@ -1,0 +1,62 @@
+.online {
+  &__card {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+    background: linear-gradient(135deg, var(--charcoal), var(--charcoal-light));
+    border-radius: var(--radius);
+    padding: 3rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
+      border-radius: 50%;
+    }
+  }
+
+  &__icon {
+    font-size: 3.5rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+
+    .section-label { color: var(--gold-light); }
+    .section-title { color: white; text-align: right; margin-bottom: 1rem; }
+
+    p {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+  }
+
+  &__features {
+    margin-bottom: 2rem;
+
+    li {
+      padding: 0.35rem 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .online__card {
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+  }
+}

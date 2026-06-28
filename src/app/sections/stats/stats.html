@@ -1,0 +1,43 @@
+<section id="why-us" class="why-us" aria-labelledby="why-us-title">
+  <div class="container why-us__intro">
+    <span class="why-us__label-tag">لماذا نحن</span>
+    <h2 id="why-us-title" class="why-us__title">
+      أرقام تتكلم… ونتائج تِشوفها
+    </h2>
+    <p class="why-us__desc">
+      {{ site.doctor }} — خبرة طبية عميقة، آلاف الحالات الناجحة، ومتابعة حقيقية
+      من أول كشف لحد ما توصل لهدفك.
+    </p>
+  </div>
+
+  <div class="why-us__band" aria-label="إحصائيات العيادة">
+    <div class="container why-us__stats">
+      @for (s of stats; track s.label; let i = $index; let last = $last) {
+        <div class="why-us__stat">
+          <span
+            class="why-us__value"
+            [attr.data-stat]="i"
+            [attr.aria-label]="s.label + ': ' + displayValue(s)"
+          >{{ displayValue(s) }}</span>
+          <span class="why-us__stat-label">{{ s.label }}</span>
+          <span class="why-us__stat-hint">{{ s.hint }}</span>
+        </div>
+        @if (!last) {
+          <span class="why-us__divider" aria-hidden="true"></span>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="container why-us__highlights">
+    @for (h of highlights; track h.title) {
+      <article class="why-us__highlight">
+        <span class="why-us__highlight-mark" aria-hidden="true"></span>
+        <div>
+          <h3>{{ h.title }}</h3>
+          <p>{{ h.desc }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

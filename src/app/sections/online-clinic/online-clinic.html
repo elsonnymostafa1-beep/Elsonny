@@ -1,0 +1,40 @@
+<section id="online" class="section online" aria-labelledby="online-title">
+  <div class="container">
+    <div class="online__card reveal">
+      <div class="online__icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="48" height="48" focusable="false">
+          <path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/>
+        </svg>
+      </div>
+      <div class="online__content">
+        <span class="section-label">العيادة الأونلاين</span>
+        <h2 id="online-title" class="section-title">متابعة من منزلك</h2>
+        <p>
+          المتابعة الأسبوعية مع {{ site.doctor }} من خلال مكالمة هاتفية أو فيديو كول (Video Call).
+          يتم عمل نظام غذائي لكل أسبوع بالإضافة للمتابعة اليومية على الواتساب.
+        </p>
+        <ul class="online__features" aria-label="مميزات العيادة الأونلاين">
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            متابعة أسبوعية عبر الفيديو
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            نظام غذائي مخصص كل أسبوع
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            دعم يومي على الواتساب
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            مناسب لمن لا يستطيع زيارة العيادة
+          </li>
+        </ul>
+        <a [href]="onlineUrl" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          اشترك في العيادة الأونلاين
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
